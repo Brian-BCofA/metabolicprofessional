@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F172A">
+<meta name="description" content="Metabolic Professional — strategic growth resources for bariatric practices navigating a changing landscape.">
+<title>Metabolic Professional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Noto+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F172A;
+    --navy-mid: #1E293B;
+    --slate: #334155;
+    --slate-light: #64748B;
+    --gold: #CA8A04;
+    --gold-soft: #D4A226;
+    --gold-pale: #FEF9C3;
+    --bg: #F8FAFC;
+    --bg-warm: #FAFAF9;
+    --card: #FFFFFF;
+    --text: #0F172A;
+    --text-body: #334155;
+    --text-muted: #64748B;
+    --border: #E2E8F0;
+    --border-light: #F1F5F9;
+
+    --font-display: 'Figtree', sans-serif;
+    --font-body: 'Noto Sans', sans-serif;
+
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; scroll-margin-top: 80px; }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--bg);
+    color: var(--text-body);
+    line-height: 1.7;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+
+  /* SKIP LINK */
+  .skip-link {
+    position: absolute;
+    top: -100px;
+    left: 16px;
+    background: var(--navy);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 0 0 6px 6px;
+    font-size: 14px;
+    font-family: var(--font-body);
+    z-index: 100;
+    transition: top 0.2s var(--ease-out);
+  }
+  .skip-link:focus-visible {
+    top: 0;
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    opacity: 0.018;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    z-index: 10;
+  }
+
+  /* HEADER / NAV */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    padding: 0 24px;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .nav.scrolled {
+    background-color: rgba(248, 250, 252, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 var(--border);
+  }
+  .nav-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+  .logo {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--navy);
+    letter-spacing: -0.3px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-mark {
+    width: 32px;
+    height: 32px;
+    background: var(--navy);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-mark svg { width: 16px; height: 16px; }
+  .nav-contact {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--slate-light);
+    transition: color 0.2s ease;
+    cursor: pointer;
+  }
+  .nav-contact:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    padding: 160px 24px 100px;
+    max-width: 960px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s var(--ease-out) 0.1s forwards;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5.5vw, 56px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--navy);
+    letter-spacing: -1.5px;
+    max-width: 700px;
+    text-wrap: balance;
+    opacity: 0;
+    animation: fadeUp 0.8s var(--ease-out) 0.25s forwards;
+  }
+  .hero-sub {
+    font-family: var(--font-body);
+    font-size: 19px;
+    line-height: 1.65;
+    color: var(--text-body);
+    max-width: 600px;
+    margin-top: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s var(--ease-out) 0.4s forwards;
+  }
+  .hero-line {
+    width: 48px;
+    height: 3px;
+    background: var(--gold);
+    margin-top: 40px;
+    border-radius: 2px;
+    opacity: 0;
+    animation: fadeUp 0.8s var(--ease-out) 0.55s forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 80px 24px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .section-divider {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .section-divider hr {
+    border: none;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* PROBLEM SECTION */
+  .problem-label {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .problem h2 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3.5vw, 36px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--navy);
+    letter-spacing: -0.8px;
+    margin-bottom: 32px;
+    text-wrap: balance;
+  }
+  .problem p {
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--text-body);
+    margin-bottom: 20px;
+    max-width: 680px;
+  }
+  .problem p:last-of-type { margin-bottom: 0; }
+
+  /* SHIFT SECTION */
+  .shift {
+    background: var(--navy);
+    padding: 80px 24px;
+    margin: 0;
+    max-width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+  .shift::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(202, 138, 4, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .shift-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .shift-label {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .shift h2 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3.5vw, 36px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: white;
+    letter-spacing: -0.8px;
+    margin-bottom: 32px;
+    max-width: 650px;
+    text-wrap: balance;
+  }
+  .shift p {
+    font-size: 17px;
+    line-height: 1.75;
+    color: #94A3B8;
+    margin-bottom: 20px;
+    max-width: 680px;
+  }
+  .shift p:last-of-type { margin-bottom: 0; }
+
+  /* FOCUS AREAS */
+  .focus-label {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .focus h2 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3.5vw, 36px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--navy);
+    letter-spacing: -0.8px;
+    margin-bottom: 48px;
+    text-wrap: balance;
+  }
+
+  .focus-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .focus-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 36px 32px;
+    position: relative;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .focus-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+  }
+
+  .focus-card-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--navy);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .focus-card-icon svg { width: 22px; height: 22px; color: var(--gold); }
+
+  .focus-card h3 {
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--navy);
+    letter-spacing: -0.3px;
+    margin-bottom: 14px;
+    line-height: 1.3;
+  }
+  .focus-card p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-body);
+  }
+
+  /* CTA SECTION */
+  .cta-section {
+    padding: 80px 24px 60px;
+    max-width: 960px;
+    margin: 0 auto;
+    text-align: left;
+  }
+  .cta-block {
+    border-top: 3px solid var(--navy);
+    padding-top: 40px;
+    max-width: 560px;
+  }
+  .cta-block p {
+    font-size: 19px;
+    line-height: 1.65;
+    color: var(--text-body);
+    margin-bottom: 28px;
+  }
+  .cta-email {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--navy);
+    padding: 14px 28px;
+    border: 2px solid var(--navy);
+    border-radius: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .cta-email:hover {
+    background: var(--navy);
+    color: white;
+    border-color: var(--navy);
+  }
+  .cta-email:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+  }
+  .cta-email svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  /* FOOTER */
+  .footer {
+    padding: 40px 24px;
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-copy {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-family: var(--font-body);
+  }
+  .footer-tagline {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-style: italic;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero { padding: 130px 20px 70px; }
+    .hero-sub { font-size: 17px; }
+    .section { padding: 60px 20px; }
+    .shift { padding: 60px 20px; }
+    .focus-card { padding: 28px 24px; }
+    .cta-section { padding: 60px 20px 40px; }
+    .footer { padding: 32px 20px; flex-direction: column; align-items: flex-start; }
+    .nav-inner { height: 64px; }
+    .nav { padding: 0 20px; }
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 32px; letter-spacing: -1px; }
+    .cta-email { font-size: 16px; padding: 12px 22px; width: 100%; justify-content: center; }
+  }
+
+  /* SCROLL ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- NAV -->
+<nav class="nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #CA8A04">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+        </svg>
+      </div>
+      Metabolic Professional
+    </div>
+    <a href="mailto:lindsay@metabolicprofessional.com" class="nav-contact" aria-label="Send email to Metabolic Professional">lindsay@metabolicprofessional.com</a>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <p class="hero-eyebrow" aria-hidden="true">For surgeon-owners</p>
+    <h1 id="hero-heading">You built a bariatric practice. Now&nbsp;it&nbsp;runs&nbsp;you.</h1>
+    <p class="hero-sub">You're the surgeon, the CEO, and the revenue engine&nbsp;&mdash;&nbsp;all at once. The strategic work that would actually grow your practice gets buried under tomorrow's case schedule. Every quarter, the same priorities carry over to the&nbsp;next&nbsp;whiteboard.</p>
+    <div class="hero-line" aria-hidden="true"></div>
+  </section>
+
+  <div class="section-divider"><hr></div>
+
+  <!-- PROBLEM -->
+  <section class="section problem reveal" aria-labelledby="problem-heading">
+    <p class="problem-label">The reality</p>
+    <h2 id="problem-heading">The trap nobody talks&nbsp;about</h2>
+    <p>Every bariatric practice owner knows the feeling. You leave the OR after a full day of cases, and somewhere between charting and returning calls, you remember: you still haven&rsquo;t evaluated that patient engagement tool. The payer contract renegotiation is six months overdue. Your office manager brought up the staffing issue again, and you said &ldquo;let&rsquo;s revisit it next week&rdquo;&nbsp;&mdash;&nbsp;three weeks&nbsp;ago.</p>
+    <p>The post-op revenue program you sketched out on a napkin at a conference? Still on the napkin. The marketing spend you&rsquo;re not sure is working? Still running. The patient tracking spreadsheet your coordinator built in 2019? Still the backbone of your pre-op&nbsp;pipeline.</p>
+    <p>None of this is a knowledge problem. You know exactly what needs to change. The problem is that the person best positioned to fix the business is the one with the least bandwidth to do it. And hiring more staff doesn&rsquo;t solve it&nbsp;&mdash;&nbsp;because someone still has to architect the system, and that someone is&nbsp;you.</p>
+  </section>
+
+  <!-- SHIFT -->
+  <section class="shift" aria-labelledby="shift-heading">
+    <div class="shift-inner reveal">
+      <p class="shift-label">The shift</p>
+      <h2 id="shift-heading">What&rsquo;s different about the practices that are pulling&nbsp;ahead</h2>
+      <p>The bariatric practices that are growing right now haven&rsquo;t found more hours in the day. Their surgeons aren&rsquo;t working harder. They&rsquo;ve done something simpler and more fundamental: they&rsquo;ve systematized the parts of the business that should never have required a surgeon&rsquo;s brain in the first&nbsp;place.</p>
+      <p>Patient acquisition that generates and nurtures leads without daily oversight. A pre-op workflow that moves patients through insurance milestones, psych evals, and clearances without manual chasing. A post-surgical engagement model that turns every discharged patient into a source of recurring revenue&nbsp;&mdash;&nbsp;not a name on a lost-to-follow-up&nbsp;list.</p>
+      <p>This isn&rsquo;t about adding more technology to an already fragmented stack. It&rsquo;s about replacing the patchwork&nbsp;&mdash;&nbsp;the spreadsheets, the disconnected portals, the manual outreach&nbsp;&mdash;&nbsp;with a single operational layer that keeps the practice moving when the surgeon is where they should be: in&nbsp;the&nbsp;OR.</p>
+    </div>
+  </section>
+
+  <!-- FOCUS AREAS -->
+  <section class="section focus reveal" aria-labelledby="focus-heading">
+    <p class="focus-label">Focus areas</p>
+    <h2 id="focus-heading">Three problems worth solving&nbsp;first</h2>
+
+    <div class="focus-cards">
+      <!-- Card 1 -->
+      <article class="focus-card">
+        <div class="focus-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+            <polyline points="17 6 23 6 23 12"></polyline>
+          </svg>
+        </div>
+        <h3>Patient acquisition that doesn&rsquo;t depend on gut&nbsp;instinct</h3>
+        <p>Most bariatric practices spend $15,000 to $30,000 a month on marketing with no clean line from ad spend to surgeries performed. Seminar conversion rates are falling. Cost-per-lead is climbing. The practices getting ahead have closed the loop&nbsp;&mdash;&nbsp;they know exactly what&rsquo;s working, and they&rsquo;ve automated the nurture sequence so leads don&rsquo;t go cold while the team is focused on today&rsquo;s&nbsp;patients.</p>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="focus-card">
+        <div class="focus-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
+        <h3>A patient journey that doesn&rsquo;t leak at every&nbsp;handoff</h3>
+        <p>Insurance-mandated pre-op requirements create a months-long obstacle course: supervised weight management, psych evals, nutrition counseling, cardiac clearance, sleep studies. Every handoff between appointments is a dropout point. Practices that can&rsquo;t keep patients engaged and moving forward lose 30 to 50 percent of their pipeline before they ever reach the OR. The cost isn&rsquo;t just the lost surgery&nbsp;&mdash;&nbsp;it&rsquo;s the marketing dollars and staff time spent acquiring a patient who never&nbsp;converts.</p>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="focus-card">
+        <div class="focus-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"></path>
+          </svg>
+        </div>
+        <h3>Revenue that doesn&rsquo;t end when the global period&nbsp;does</h3>
+        <p>The economic relationship with a bariatric patient has historically ended shortly after surgery. But the patient&rsquo;s metabolic journey doesn&rsquo;t. They need nutritional support, lab monitoring, behavioral coaching, supplement guidance, and increasingly, adjunct GLP-1 management. The practices that are building structured post-op programs&nbsp;&mdash;&nbsp;cash-pay wellness models, subscription nutrition coaching, remote monitoring&nbsp;&mdash;&nbsp;are capturing what is arguably the single largest untapped margin opportunity in bariatric&nbsp;medicine.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="section-divider"><hr></div>
+
+  <!-- CTA -->
+  <section class="cta-section reveal" aria-labelledby="cta-heading">
+    <div class="cta-block">
+      <h2 id="cta-heading" class="sr-only">Get in touch</h2>
+      <p>If any of this sounds familiar, it might be worth a conversation. No pitch deck. No demo queue. Just a candid discussion about where your practice is and where it could&nbsp;be.</p>
+      <a href="mailto:lindsay@metabolicprofessional.com" class="cta-email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+        </svg>
+        lindsay@metabolicprofessional.com
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <span class="footer-copy">&copy; 2026 Metabolic Professional</span>
+  <span class="footer-tagline">Strategic growth resources for bariatric practices</span>
+</footer>
+
+<!-- SCREEN READER ONLY -->
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+</style>
+
+<!-- SCROLL REVEAL + NAV SCROLL -->
+<script>
+  // Nav scroll effect
+  const nav = document.querySelector('.nav');
+  const onScroll = () => {
+    if (window.scrollY > 40) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
